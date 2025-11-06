@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maria Eduarda — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#06060a;
+      --card:#0f1720;
+      --accent1:#8A2BE2; /* purple */
+      --accent2:#4fc3f7; /* blue */
+      --glass: rgba(255,255,255,0.04);
+      --muted: rgba(255,255,255,0.62);
+      --radius:14px;
+      --max-w:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:32px;display:flex;justify-content:center;background:linear-gradient(180deg,#041021 0%, #06060a 60%);font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#eef2ff;
+    }
+    .wrap{width:100%;max-width:var(--max-w)}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;
+    }
+    .brand{display:flex;gap:16px;align-items:center}
+    .avatar{width:64px;height:64px;border-radius:12px;overflow:hidden;background:linear-gradient(90deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.95)}
+    .brand h1{margin:0;font-size:18px;font-weight:700}
+    .lang-toggle{display:flex;gap:8px;align-items:center}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#06060a;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center;padding:28px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);box-shadow: 0 6px 30px rgba(0,0,0,0.6)}
+    .intro h2{margin:0;font-size:28px}
+    .intro p{color:var(--muted);margin-top:10px;line-height:1.5}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .cta .btn{padding:10px 16px}
+    .hero-right{display:flex;flex-direction:column;gap:10px;align-items:center}
+    .hero-card{width:100%;border-radius:12px;padding:8px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);display:flex;align-items:center;justify-content:center}
+    .hero-card img{width:100%;height:260px;object-fit:cover;border-radius:10px}
+
+    /* Sections */
+    section{margin-top:28px}
+    .section-title{font-size:20px;color:var(--accent1);margin-bottom:12px}
+    .grid{display:grid;gap:18px}
+
+    /* Skills */
+    .skills{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));}
+    .skill{background:var(--card);padding:14px;border-radius:12px;text-align:center}
+    .skill h4{margin:0 0 8px 0}
+    .skill p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Projects */
+    .projects{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+    .project{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;display:flex;flex-direction:column;gap:10px}
+    .project img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .project .meta{display:flex;justify-content:space-between;align-items:center}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr 320px;gap:20px}
+    form{display:flex;flex-direction:column;gap:12px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:inherit}
+    textarea{min-height:120px;resize:vertical}
+
+    footer{margin-top:28px;color:var(--muted);text-align:center}
+
+    /* responsive */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .contact{grid-template-columns:1fr}
+      .hero-right .hero-card img{height:200px}
+    }
+
+    /* small animations */
+    .fade{opacity:0;transform:translateY(6px);animation:fadeup .6s ease forwards}
+    @keyframes fadeup{to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar">
+          <img id="avatarImg" src="https://raw.githubusercontent.com/Madusousa23/Madusousa23/main/madu.ilustração.png" alt="avatar">
+        </div>
+        <div>
+          <h1 id="nameTitle">Maria Eduarda</h1>
+          <div id="roleText" style="color:var(--muted);font-size:13px">Computer Science Student</div>
+        </div>
+      </div>
+
+      <div class="lang-toggle">
+        <button class="btn" id="lang-en">English</button>
+        <button class="btn" id="lang-pt">Português</button>
+        <a class="btn primary" href="#contact" id="downloadBtn">Download CV</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero fade" aria-label="hero">
+        <div class="intro">
+          <h2 id="heroTitle">Hi, I’m Maria Eduarda — Software Developer in training</h2>
+          <p id="heroDesc">I build clean and accessible web applications with attention to performance and user experience. I work across front-end and back-end technologies and enjoy solving real problems with code.</p>
+          <div class="cta">
+            <a class="btn" href="#projects" id="projectsBtn">View Projects</a>
+            <a class="btn" href="#contact">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-card">
+            <img id="heroImage" src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="illustration">
+          </div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Available for internships and collaborative projects</div>
+        </div>
+      </section>
+
+      <section id="about" class="fade">
+        <div class="section-title" id="aboutTitle">About Me</div>
+        <p id="aboutText" style="color:var(--muted);line-height:1.6">I am a Computer Science student focused on building reliable and maintainable software. I enjoy working with databases, APIs and crafting simple interfaces that solve user needs. I value clean code, testing and security-minded development.</p>
+      </section>
+
+      <section class="fade">
+        <div class="section-title">Skills</div>
+        <div class="grid skills">
+          <div class="skill">
+            <h4>Python</h4>
+            <p>Data, automation and back-end</p>
+          </div>
+          <div class="skill">
+            <h4>JavaScript</h4>
+            <p>Front-end and interactivity</p>
+          </div>
+          <div class="skill">
+            <h4>HTML & CSS</h4>
+            <p>Semantic markup and responsive design</p>
+          </div>
+          <div class="skill">
+            <h4>SQL</h4>
+            <p>Relational databases and queries</p>
+          </div>
+          <div class="skill">
+            <h4>Git & GitHub</h4>
+            <p>Version control and collaboration</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="fade">
+        <div class="section-title">Projects</div>
+        <div class="grid projects">
+          <article class="project">
+            <img src="https://images.unsplash.com/photo-1526378723259-8c0b7b9f8d4b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="project">
+            <h3>PromoVale — Validation & Security</h3>
+            <p style="color:var(--muted);margin:0">Project focused on input validation and security logic for promotional systems. Includes unit tests and SQL integration.</p>
+            <div class="meta">
+              <a class="btn" href="https://github.com/Madusousa23/PromoVale" target="_blank">View on GitHub</a>
+              <span style="font-size:13px;color:var(--muted)">Python • SQL</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="project">
+            <h3>Travel Agency — Front-end & Data</h3>
+            <p style="color:var(--muted);margin:0">A full stack school project with user-friendly UI and data persistence for bookings.</p>
+            <div class="meta">
+              <a class="btn" href="https://github.com/Madusousa23/Ag-ncia_Viagens" target="_blank">View on GitHub</a>
+              <span style="font-size:13px;color:var(--muted)">HTML • CSS • JS</span>
+            </div>
+          </article>
+
+          <!-- placeholder for future projects -->
+          <article class="project">
+            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="project">
+            <h3>Personal Portfolio</h3>
+            <p style="color:var(--muted);margin:0">This site — clean, responsive and accessible. Built with HTML, CSS and a touch of JavaScript.</p>
+            <div class="meta">
+              <a class="btn" href="#projects">Live Demo</a>
+              <span style="font-size:13px;color:var(--muted)">HTML • CSS • JS</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- <section id="contact" class="fade">
+        <div class="section-title">Contact</div>
+        <div class="contact">
+          <form onsubmit="handleSubmit(event)">
+            <input id="nameInput" placeholder="Name" required />
+            <input id="emailInput" type="email" placeholder="Email" required />
+            <textarea id="messageInput" placeholder="Message" required></textarea>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button class="btn primary" type="submit">Send Message</button>
+              <a class="btn" href="mailto:msousa1775@gmail.com">Email Me</a>
+            </div>
+          </form>
+
+          <aside style="padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);">
+            <h4 style="margin:0 0 8px 0">Get in touch</h4>
+            <p style="margin:0;color:var(--muted)">Email: <a href="mailto:msousa1775@gmail.com" style="color:var(--accent2);text-decoration:none">msousa1775@gmail.com</a></p>
+            <p style="margin-top:12px;color:var(--muted)">LinkedIn: <a href="https://www.linkedin.com/in/maria-eduarda-santos-tecnologia" target="_blank" style="color:var(--accent2);text-decoration:none">Maria Eduarda</a></p>
+            <div style="margin-top:18px;color:var(--muted);font-size:13px">Available for internships, junior roles and collaborative projects.</div>
+          </aside>
+        </div>
+      </section> -->
+
+      <footer>
+        <div style="color:var(--muted);font-size:13px">© Maria Eduarda — Built with ❤️ • Dark theme • Responsive</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Language content
+    const content = {
+      en: {
+        heroTitle: "Hi, I'm Maria Eduarda — Software Developer in training",
+        heroDesc: "I build clean and accessible web applications with attention to performance and user experience. I work across front-end and back-end technologies and enjoy solving real problems with code.",
+        roleText: "Computer Science Student",
+        aboutTitle: "About Me",
+        aboutText: "I am a Computer Science student focused on building reliable and maintainable software. I enjoy working with databases, APIs and crafting simple interfaces that solve user needs. I value clean code, testing and security-minded development.",
+        projectsBtn: "View Projects",
+        contactTitle: "Contact",
+        downloadBtn: "Download CV"
+      },
+      pt: {
+        heroTitle: "Olá, sou Maria Eduarda — Desenvolvedora em formação",
+        heroDesc: "Construo aplicações web limpas e acessíveis com atenção à performance e à experiência do usuário. Atuo com tecnologias de front-end e back-end e gosto de resolver problemas reais com código.",
+        roleText: "Estudante de Ciência da Computação",
+        aboutTitle: "Sobre mim",
+        aboutText: "Sou estudante de Ciência da Computação com foco na construção de software confiável e de fácil manutenção. Gosto de trabalhar com bancos de dados, APIs e criar interfaces simples que resolvam necessidades reais. Valorizo código limpo, testes e desenvolvimento orientado à segurança.",
+        projectsBtn: "Ver Projetos",
+        contactTitle: "Contato",
+        downloadBtn: "Baixar CV"
+      }
+    }
+
+    // init
+    const langEn = document.getElementById('lang-en')
+    const langPt = document.getElementById('lang-pt')
+    const textMap = {
+      heroTitle: document.getElementById('heroTitle'),
+      heroDesc: document.getElementById('heroDesc'),
+      roleText: document.getElementById('roleText'),
+      aboutTitle: document.getElementById('aboutTitle'),
+      aboutText: document.getElementById('aboutText'),
+      projectsBtn: document.getElementById('projectsBtn'),
+      downloadBtn: document.getElementById('downloadBtn')
+    }
+
+    function setLanguage(code){
+      const obj = content[code] || content.en
+      textMap.heroTitle.textContent = obj.heroTitle
+      textMap.heroDesc.textContent = obj.heroDesc
+      textMap.roleText.textContent = obj.roleText
+      textMap.aboutTitle.textContent = obj.aboutTitle
+      textMap.aboutText.textContent = obj.aboutText
+      textMap.projectsBtn.textContent = obj.projectsBtn
+      document.getElementById('downloadBtn').textContent = obj.downloadBtn
+      // highlight chosen
+      if(code === 'pt'){
+        langPt.classList.add('primary')
+        langEn.classList.remove('primary')
+      } else {
+        langEn.classList.add('primary')
+        langPt.classList.remove('primary')
+      }
+    }
+
+    langEn.addEventListener('click', ()=> setLanguage('en'))
+    langPt.addEventListener('click', ()=> setLanguage('pt'))
+
+    // default language
+    setLanguage('en')
+
+    // contact form (simple local handler)
+    function handleSubmit(e){
+      e.preventDefault()
+      const name = document.getElementById('nameInput').value.trim()
+      const email = document.getElementById('emailInput').value.trim()
+      const message = document.getElementById('messageInput').value.trim()
+      if(!name || !email || !message) return alert('Please fill all fields')
+      // open mail client as fallback
+      const subject = encodeURIComponent('Portfolio contact from ' + name)
+      const body = encodeURIComponent(message + '\n\n' + 'Contact: ' + name + ' - ' + email)
+      window.location = `mailto:msousa1775@gmail.com?subject=${subject}&body=${body}`
+    }
+  </script>
+</body>
+</html>
